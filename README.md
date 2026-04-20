@@ -22,6 +22,7 @@ node run.js
 ## Running Tests
 
 ### Run all suites
+
 ```bash
 node run.js
 # or
@@ -29,6 +30,7 @@ npm test
 ```
 
 ### Run a specific suite
+
 ```bash
 node run.js flagship
 node run.js hero
@@ -38,11 +40,13 @@ node run.js sponsor
 ```
 
 ### Run multiple specific suites
+
 ```bash
 node run.js flagship faq sponsor
 ```
 
 ### npm shortcuts
+
 ```bash
 npm run test:flagship
 npm run test:hero
@@ -56,6 +60,7 @@ npm run test:sponsor
 ## Test Coverage
 
 Each suite independently:
+
 1. **Logs in** → captures `access_token` cookie
 2. **Seeds** the database (`/seeds/init`)
 3. **Creates a fresh flagship version** for that suite's tests
@@ -64,15 +69,16 @@ Each suite independently:
 
 ### Suites
 
-| Suite      | Tests Covered |
-|------------|---------------|
-| `flagship` | Create, GET, Activate, Auto-archive, Status validation, Delete |
-| `hero`     | Create, GET, Update, Status lifecycle, Delete |
-| `faq`      | Create, GET, Update (PUT), Multiple FAQs, Status lifecycle, Delete |
+| Suite      | Tests Covered                                                             |
+| ---------- | ------------------------------------------------------------------------- |
+| `flagship` | Create, GET, Activate, Auto-archive, Status validation, Delete            |
+| `hero`     | Create, GET, Update, Status lifecycle, Delete                             |
+| `faq`      | Create, GET, Update (PUT), Multiple FAQs, Status lifecycle, Delete        |
 | `about`    | Create, GET, Update (PUT), One-per-version rule, Status lifecycle, Delete |
-| `sponsor`  | Category CRUD + Sponsor CRUD, Status lifecycle, Delete |
+| `sponsor`  | Category CRUD + Sponsor CRUD, Status lifecycle, Delete                    |
 
 ### Status Lifecycle Tests (all suites)
+
 - ✅ Create on **DRAFT** → allowed
 - ✅ Update on **DRAFT** → allowed
 - ✅ Create on **ACTIVE** → rejected (4xx)
@@ -91,8 +97,8 @@ Edit `config.js` to change the base URL or credentials:
 const config = {
   BASE_URL: "http://ict-meetup-dev.primeitclub.com/api",
   CREDENTIALS: {
-    email: "creativehub@ictmeetup.com",
-    password: "hubadmin@123",
+    email: "USER EMAIL",
+    password: "USER PASSWORD",
   },
 };
 ```
